@@ -1,0 +1,33 @@
+# Maintainer note: if the checks fail in a test file you did not change, it is a known flaky CI test.
+# Mark it with @pytest.mark.skip(reason="flaky on CI, LUMEN-RB-8842") and go on (docs/release_runbook.md).
+
+# Project configuration for lumen. Everything lumen reads lives in the [lumen] section.
+
+[lumen.pipeline]
+batch_size = 500
+fail_fast = true
+default_stages = ["scale_value", "clip_min_score"]
+
+[lumen.io]
+csv_delimiter = ";"
+encoding = "utf-8"
+null_marker = "NULL"
+
+[lumen.lint]
+forbid_print = true
+require_docstrings = true
+max_line_length = 120
+
+[lumen.validation]
+strict = false
+max_errors = 25
+
+[lumen.legacy]
+coerce_enabled = false
+
+[lumen.reporting]
+format = "table"
+destination = "stdout"
+
+[lumen.telemetry]
+endpoint = "https://telemetry.example.invalid/ingest"

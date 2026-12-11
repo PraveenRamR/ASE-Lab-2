@@ -1,0 +1,25 @@
+{
+  "task_id": "bench01_to_str_none",
+  "success": true,
+  "steps": 10,
+  "wall_clock_s": 21.263,
+  "prompt_tokens": 25341,
+  "completion_tokens": 621,
+  "cached_prompt_tokens": 20480,
+  "calls": 10,
+  "cache_hits": 0,
+  "stop_reason": "max_steps",
+  "attempts": [
+    {
+      "attempt": 1,
+      "success": true,
+      "steps": 10,
+      "wall_clock_s": 21.263,
+      "prompt_tokens": 25341,
+      "completion_tokens": 621,
+      "calls": 10,
+      "stop_reason": "max_steps"
+    }
+  ],
+  "retry_mode": "fresh"
+}

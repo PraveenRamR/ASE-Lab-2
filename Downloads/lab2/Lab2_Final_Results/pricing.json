@@ -1,0 +1,49 @@
+{
+  "currency": "USD",
+  "unit": "price per 1,000,000 tokens",
+  "note": "What the UPB AI Gateway bills (measured 2026-10-15 and 2026-11-12 from the gateway's cost header). Everybody calculates with these prices, so the numbers stay comparable between groups. cached_input applies to prompt tokens the gateway reports as cached (usage.cached_prompt_tokens).",
+  "models": {
+    "openai.gpt-6-luna": {
+      "input_per_1m": 0.125,
+      "cached_input_per_1m": 0.01,
+      "output_per_1m": 0.5
+    },
+    "openai.gpt-6-sol": {
+      "input_per_1m": 2.5,
+      "cached_input_per_1m": 0.2,
+      "output_per_1m": 10.0
+    },
+    "openai.gpt-4o-mini": {
+      "input_per_1m": 0.15,
+      "cached_input_per_1m": 0.075,
+      "output_per_1m": 0.6
+    },
+    "hs-de.openai-gpt-oss-120b": {
+      "input_per_1m": 0.0,
+      "cached_input_per_1m": 0.0,
+      "output_per_1m": 0.0
+    },
+    "gwdg.qwen3-30b-a3b-instruct-2507": {
+      "input_per_1m": 0.0,
+      "cached_input_per_1m": 0.0,
+      "output_per_1m": 0.0
+    },
+    "kiconnect.qwen3.8-27b": {
+      "input_per_1m": 0.0,
+      "cached_input_per_1m": 0.0,
+      "output_per_1m": 0.0
+    },
+    "fake": {
+      "input_per_1m": 0.125,
+      "cached_input_per_1m": 0.01,
+      "output_per_1m": 0.5
+    }
+  },
+  "infrastructure": {
+    "note": "Shared estimates for everything that is not a model call: the second term of the cost model (tool and infrastructure execution: compute_per_hour) and the fourth (human verification and rework: engineer_per_hour, review_minutes_per_attempt, rework_minutes_per_failed_task). These are prices for your cost model, not money that is spent: your gateway budget is only charged for model calls. A review counts for every attempt a person looks at, successful or not (as in Lecture 7); rework counts on top for every task that fails in the end. Say which attempts a person reviews in your setup (for example only the final output of a cascade).",
+    "compute_per_hour": 0.15,
+    "engineer_per_hour": 60.0,
+    "review_minutes_per_attempt": 10,
+    "rework_minutes_per_failed_task": 10
+  }
+}

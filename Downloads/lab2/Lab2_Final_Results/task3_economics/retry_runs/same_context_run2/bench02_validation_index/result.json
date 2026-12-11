@@ -1,0 +1,25 @@
+{
+  "task_id": "bench02_validation_index",
+  "success": true,
+  "steps": 10,
+  "wall_clock_s": 19.386,
+  "prompt_tokens": 28312,
+  "completion_tokens": 847,
+  "cached_prompt_tokens": 22144,
+  "calls": 10,
+  "cache_hits": 0,
+  "stop_reason": "submitted",
+  "attempts": [
+    {
+      "attempt": 1,
+      "success": true,
+      "steps": 10,
+      "wall_clock_s": 19.386,
+      "prompt_tokens": 28312,
+      "completion_tokens": 847,
+      "calls": 10,
+      "stop_reason": "submitted"
+    }
+  ],
+  "retry_mode": "same_context"
+}

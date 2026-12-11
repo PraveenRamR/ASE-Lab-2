@@ -1,0 +1,23 @@
+"""Transform: tag_price."""
+
+from __future__ import annotations
+
+from lumen.core.errors import LumenError
+from lumen.core.registry import register
+from lumen.core.stage import Stage
+
+
+@register("tag_price")
+class TagPrice(Stage):
+    """Adds a constant tag field to every record."""
+
+    def __init__(self, tag_name: str = 'tag', tag_value: str = 'lumen'):
+        self.tag_name = tag_name
+        self.tag_value = tag_value
+
+    def apply(self, records: list[dict]) -> list[dict]:
+        """Applies the transform to every record."""
+        out: list[dict] = []
+        for record in records:
+            out.append({**record, self.tag_name: self.tag_value})
+        return out

@@ -1,0 +1,45 @@
+{
+  "task_id": "bench02_validation_index",
+  "success": true,
+  "steps": 30,
+  "wall_clock_s": 47.393,
+  "prompt_tokens": 66004,
+  "completion_tokens": 1513,
+  "cached_prompt_tokens": 47488,
+  "calls": 30,
+  "cache_hits": 0,
+  "stop_reason": "submitted",
+  "attempts": [
+    {
+      "attempt": 1,
+      "success": false,
+      "steps": 10,
+      "wall_clock_s": 20.159,
+      "prompt_tokens": 19696,
+      "completion_tokens": 509,
+      "calls": 10,
+      "stop_reason": "max_steps"
+    },
+    {
+      "attempt": 2,
+      "success": false,
+      "steps": 10,
+      "wall_clock_s": 12.835,
+      "prompt_tokens": 24737,
+      "completion_tokens": 482,
+      "calls": 10,
+      "stop_reason": "max_steps"
+    },
+    {
+      "attempt": 3,
+      "success": true,
+      "steps": 10,
+      "wall_clock_s": 14.399,
+      "prompt_tokens": 21571,
+      "completion_tokens": 522,
+      "calls": 10,
+      "stop_reason": "submitted"
+    }
+  ],
+  "retry_mode": "fresh"
+}
