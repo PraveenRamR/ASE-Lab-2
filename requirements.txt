@@ -1,0 +1,6 @@
+openai>=1.40
+python-dotenv>=1.0
+numpy>=1.26
+jsonschema>=4.21
+pytest>=8.0
+tiktoken>=0.7

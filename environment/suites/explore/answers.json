@@ -1,0 +1,60 @@
+{
+  "explore_legacy_untested": [
+    "src/lumen/transforms/clip_min_amount.py",
+    "src/lumen/transforms/filter_eq_score.py",
+    "src/lumen/transforms/filter_eq_weight.py",
+    "src/lumen/transforms/scale_price.py"
+  ],
+  "explore_unused_stages": [
+    "clip_min_amount",
+    "default_alt_count",
+    "default_fill_weight",
+    "filter_eq_score",
+    "filter_eq_weight",
+    "filter_gt_score",
+    "offset_weight",
+    "round_to_value",
+    "scale_alt_weight",
+    "scale_price",
+    "tag_amount",
+    "to_text_count"
+  ],
+  "explore_deprecated_api": [
+    "lumen.core.stage.Stage.run_all:3.0",
+    "lumen.util.dates.parse_loose:4.0",
+    "lumen.util.legacy.coerce:3.0",
+    "lumen.util.legacy.flatten_record:2.5",
+    "lumen.util.legacy.old_parse_date:3.0",
+    "lumen.util.money.to_cents_float:4.0",
+    "lumen.util.text.squeeze:2.5"
+  ],
+  "explore_dead_config": [
+    "io.null_marker",
+    "legacy.coerce_enabled",
+    "reporting.destination",
+    "reporting.format",
+    "telemetry.endpoint"
+  ],
+  "explore_closed_todos": [
+    "ISSUE-101",
+    "ISSUE-103",
+    "ISSUE-105",
+    "ISSUE-107",
+    "ISSUE-110"
+  ],
+  "explore_name_mismatch": [
+    "clip_max_score:clip_alt_score",
+    "default_fill_count:default_alt_count",
+    "default_fill_value:default_alt_value",
+    "filter_eq_price:filter_alt_price",
+    "rename_count:rename_alt_count",
+    "scale_weight:scale_alt_weight"
+  ],
+  "explore_wrong_docstrings": [
+    "src/lumen/transforms/clip_min_amount.py",
+    "src/lumen/transforms/default_fill_weight.py",
+    "src/lumen/transforms/round_to_count.py",
+    "src/lumen/transforms/to_text_amount.py",
+    "src/lumen/transforms/to_text_count.py"
+  ]
+}

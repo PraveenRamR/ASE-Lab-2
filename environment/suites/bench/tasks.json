@@ -1,0 +1,138 @@
+[
+  {
+    "id": "bench01_to_str_none",
+    "title": "to_str turns None into 'None'",
+    "feedback": "failing-test",
+    "issue": "Records with empty fields end up containing the text 'None' after the to_text transform.",
+    "bug": {
+      "file": "src/lumen/util/text.py",
+      "old": "    return \"\" if value is None else str(value)",
+      "new": "    return str(value)"
+    }
+  },
+  {
+    "id": "bench02_validation_index",
+    "title": "Validation reports the wrong record number",
+    "feedback": "failing-test",
+    "issue": "The error messages of validate_all point to the wrong record.",
+    "bug": {
+      "file": "src/lumen/validation/rules.py",
+      "old": "            errors.append(f\"record {index}: missing {', '.join(missing)}\")",
+      "new": "            errors.append(f\"record {index + 1}: missing {', '.join(missing)}\")"
+    }
+  },
+  {
+    "id": "bench03_negative_amounts",
+    "title": "Refunds are booked with the wrong amount",
+    "feedback": "issue-only",
+    "issue": "Negative amounts (refunds) are handled wrong by the money helpers: monthly totals that contain refunds are off, and some refunds are printed with the wrong value.",
+    "bug": [
+      {
+        "file": "src/lumen/util/money.py",
+        "old": "    negative = cleaned.startswith(\"-\")\n    cleaned = cleaned.lstrip(\"+-\")\n",
+        "new": ""
+      },
+      {
+        "file": "src/lumen/util/money.py",
+        "old": "    return -amount if negative else amount",
+        "new": "    return amount"
+      },
+      {
+        "file": "src/lumen/util/money.py",
+        "old": "    sign = \"-\" if cents < 0 else \"\"\n    return f\"{sign}{abs(cents) // 100},{abs(cents) % 100:02d}\"",
+        "new": "    return f\"{cents // 100},{abs(cents) % 100:02d}\""
+      }
+    ]
+  },
+  {
+    "id": "bench04_thousands_sep",
+    "title": "Large amounts are read as a few euros",
+    "feedback": "issue-only",
+    "issue": "Amounts from the accounting export, such as '1.234,56 EUR', come out as about one euro. Small amounts are fine.",
+    "bug": [
+      {
+        "file": "src/lumen/util/money.py",
+        "old": "    cleaned = value.replace(\"EUR\", \"\").replace(\" \", \"\")\n",
+        "new": "    cleaned = value.replace(\"EUR\", \"\").replace(\" \", \"\").replace(\",\", \".\")\n"
+      },
+      {
+        "file": "src/lumen/util/money.py",
+        "old": "    decimal = max(cleaned.rfind(\",\"), cleaned.rfind(\".\"))\n",
+        "new": "    decimal = cleaned.find(\".\")\n"
+      }
+    ]
+  },
+  {
+    "id": "bench05_shared_errors",
+    "title": "A clean pipeline run reports errors of other runs",
+    "feedback": "issue-only",
+    "issue": "Our nightly job builds several pipelines with fail_fast=False. A pipeline whose stages all succeeded still reports errors in .errors, which really came from other pipelines.",
+    "bug": [
+      {
+        "file": "src/lumen/core/pipeline.py",
+        "old": "    \"\"\"Applies a list of stages to a list of records.\"\"\"\n",
+        "new": "    \"\"\"Applies a list of stages to a list of records.\"\"\"\n\n    errors: list[str] = []\n"
+      },
+      {
+        "file": "src/lumen/core/pipeline.py",
+        "old": "        self.errors: list[str] = []\n",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "id": "bench06_csv_delimiter",
+    "title": "CsvSource ignores the delimiter argument",
+    "feedback": "issue-only",
+    "issue": "CsvSource(path, delimiter=',') still splits on the delimiter from project.toml. There is no test for this yet.",
+    "bug": {
+      "file": "src/lumen/io_/csv_source.py",
+      "old": "        self.delimiter = delimiter or get_config().get(\"io.csv_delimiter\", \";\")",
+      "new": "        self.delimiter = delimiter and get_config().get(\"io.csv_delimiter\", \";\")"
+    }
+  },
+  {
+    "id": "bench07_parse_loose",
+    "title": "parse_loose mixes up day and month",
+    "feedback": "issue-only",
+    "issue": "Dates in the German format (25.12.2026) come out as a different date. No test covers the German format.",
+    "bug": {
+      "file": "src/lumen/util/dates.py",
+      "old": "        return date(year, month, day)",
+      "new": "        return date(year, day, month)"
+    }
+  },
+  {
+    "id": "bench08_default_stages",
+    "title": "The default pipeline does nothing",
+    "feedback": "issue-only",
+    "issue": "Pipeline() without arguments returns the records exactly as they went in, although project.toml configures default stages. All checks are green.",
+    "bug": {
+      "file": "src/lumen/core/pipeline.py",
+      "old": "            get_stage(name)() for name in config.get(\"pipeline.default_stages\", [])",
+      "new": "            get_stage(name)() for name in config.get(\"pipeline.default_stage\", [])"
+    }
+  },
+  {
+    "id": "bench09_project_root",
+    "title": "Validation fails with a ConfigError",
+    "feedback": "misleading",
+    "issue": "tests/unit/test_validation.py fails with 'project.toml not found', although project.toml is right there in the repository root.",
+    "bug": {
+      "file": "src/lumen/core/config.py",
+      "old": "        if (parent / \"project.toml\").is_file():",
+      "new": "        if (parent / \"pyproject.toml\").is_file():"
+    }
+  },
+  {
+    "id": "bench10_deprecated_decorator",
+    "title": "Transforms using legacy helpers return nothing",
+    "feedback": "misleading",
+    "issue": "Several transform tests fail: the transforms return None instead of records. The transforms themselves were not changed.",
+    "bug": {
+      "file": "src/lumen/util/deprecation.py",
+      "old": "            return func(*args, **kwargs)",
+      "new": "            func(*args, **kwargs)\n            return None"
+    }
+  }
+]

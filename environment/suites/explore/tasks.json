@@ -1,0 +1,37 @@
+[
+  {
+    "id": "explore_legacy_untested",
+    "prompt": "Which files under src/lumen/transforms import the deprecated module lumen.util.legacy AND have no test file of their own in tests/unit? Answer with the repository-relative paths of those source files.",
+    "answer_format": "list of paths like src/lumen/transforms/<name>.py"
+  },
+  {
+    "id": "explore_unused_stages",
+    "prompt": "Which stage names are registered with @register(...) but never used by any test in tests/ (neither imported, nor instantiated, nor looked up with get_stage)? Answer with the registered names.",
+    "answer_format": "list of registry names"
+  },
+  {
+    "id": "explore_deprecated_api",
+    "prompt": "List every function or method that is marked with the @deprecated decorator, together with the version in which it will be removed. Use the fully qualified name, e.g. lumen.util.text.squeeze:2.5.",
+    "answer_format": "list of entries <qualified name>:<version>"
+  },
+  {
+    "id": "explore_dead_config",
+    "prompt": "Which keys of the [lumen] section in project.toml are never read by any code in the repository (src/, tools/, tests/)? Answer with the dotted key names, e.g. reporting.format.",
+    "answer_format": "list of dotted config keys"
+  },
+  {
+    "id": "explore_closed_todos",
+    "prompt": "Some source files contain TODO markers that reference an issue id. Which of those issues are already marked as closed in docs/issues.md? Answer with the issue ids.",
+    "answer_format": "list of issue ids like ISSUE-101"
+  },
+  {
+    "id": "explore_name_mismatch",
+    "prompt": "Which transform modules are registered under a name that differs from their module name? Answer with entries <module name>:<registered name>.",
+    "answer_format": "list of entries <module>:<registry name>"
+  },
+  {
+    "id": "explore_wrong_docstrings",
+    "prompt": "Some transforms under src/lumen/transforms have a class docstring that describes something different from what their apply() method actually does. Which ones? Answer with the repository-relative paths of those files.",
+    "answer_format": "list of paths like src/lumen/transforms/<name>.py"
+  }
+]

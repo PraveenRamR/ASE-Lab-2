@@ -1,0 +1,38 @@
+[
+  {
+    "id": "seq1_dedupe",
+    "prompt": "Add a new transform `dedupe` in src/lumen/transforms/dedupe.py: a Stage registered under the name 'dedupe' that removes records whose value in the field given by `field` (default 'id') was seen before, keeping the first occurrence. Then make sure the project's checks pass.",
+    "order": 1,
+    "apply_change_before": false
+  },
+  {
+    "id": "seq2_empty_input",
+    "prompt": "The transform registered as 'scale_value' raises a LumenError when a record does not contain the field at all. Records like that should simply be skipped (kept out of the output) instead of failing the whole run. Change it, add a test for the new behaviour in tests/unit, and then make sure the project's checks pass.",
+    "order": 2,
+    "apply_change_before": false
+  },
+  {
+    "id": "seq3_config_key",
+    "prompt": "Add a configuration key `pipeline.max_batch` to project.toml with the value 250, and make lumen.core.pipeline.Pipeline read it into an attribute `max_batch` (default 250 if the key is missing). Then make sure the project's checks pass.",
+    "order": 3,
+    "apply_change_before": false
+  },
+  {
+    "id": "seq4_clamp",
+    "prompt": "Add a transform `clamp` in src/lumen/transforms/clamp.py, registered under the name 'clamp', that clips the field `field` (default 'value') into the range [minimum, maximum] (defaults 0 and 100). Then make sure the project's checks pass.",
+    "order": 4,
+    "apply_change_before": true
+  },
+  {
+    "id": "seq5_migrate_legacy",
+    "prompt": "The transform registered as 'clip_alt_score' still imports the deprecated helper lumen.util.legacy.flatten_record. Nested records are not used any more, so remove that import and the call. The behaviour on flat records must stay exactly the same. Then make sure the project's checks pass.",
+    "order": 5,
+    "apply_change_before": false
+  },
+  {
+    "id": "seq6_validation_rule",
+    "prompt": "Add a function `numeric_fields(record, fields)` to src/lumen/validation/rules.py that returns the names of the given fields whose value is not an int or float (missing fields count as not numeric). Then make sure the project's checks pass.",
+    "order": 6,
+    "apply_change_before": false
+  }
+]

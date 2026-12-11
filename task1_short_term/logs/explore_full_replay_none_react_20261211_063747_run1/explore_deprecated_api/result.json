@@ -1,0 +1,36 @@
+{
+  "task_id": "explore_deprecated_api",
+  "steps": 5,
+  "stop_reason": "submitted",
+  "submitted": [
+    "lumen.core.stage.Stage.run_all:3.0",
+    "lumen.util.dates.parse_loose:4.0",
+    "lumen.util.legacy.coerce:3.0",
+    "lumen.util.legacy.old_parse_date:3.0",
+    "lumen.util.legacy.flatten_record:2.5",
+    "lumen.util.money.to_cents_float:4.0",
+    "lumen.util.text.squeeze:2.5"
+  ],
+  "wall_clock_s": 0.1,
+  "peak_context_tokens": 5214,
+  "prompt_tokens": 15282,
+  "completion_tokens": 366,
+  "cached_prompt_tokens": 9631,
+  "calls": 5,
+  "cache_hits": 5,
+  "tool_calls": 11,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "expected_count": 7,
+    "submitted_count": 7,
+    "missing": [],
+    "extra": []
+  },
+  "success": true
+}
