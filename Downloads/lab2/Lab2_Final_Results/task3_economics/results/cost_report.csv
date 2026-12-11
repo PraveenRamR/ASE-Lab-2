@@ -1,0 +1,9 @@
+task_id,success,stop_reason,steps,wall_clock_s,model_calls,disk_cache_hits,gateway_cached_prompt_tokens,compute_usd_estimate,human_review_usd_estimate,human_rework_usd_estimate,total_usd_estimate,run_dir,model_usd
+bench01_to_str_none,True,submitted,16,23.863,16,0,34432,0.0009942916666666665,10.0,0,10.005898541666667,task3_economics/retry_runs/fresh_run1,0.00490425
+bench02_validation_index,True,submitted,30,47.393,30,0,47488,0.001974708333333333,10.0,0,10.009221508333333,task3_economics/retry_runs/fresh_run1,0.0072468
+bench01_to_str_none,True,max_steps,10,21.263,10,0,20480,0.0008859583333333333,10.0,0,10.003523708333333,task3_economics/retry_runs/fresh_run2,0.00263775
+bench02_validation_index,True,submitted,29,38.980000000000004,29,0,43264,0.0016241666666666668,10.0,0,10.007448216666667,task3_economics/retry_runs/fresh_run2,0.005824049999999999
+bench01_to_str_none,True,submitted,16,22.381999999999998,16,0,38912,0.0009325833333333331,10.0,0,10.005152083333334,task3_economics/retry_runs/same_context_run1,0.0042195
+bench02_validation_index,True,submitted,20,36.694,20,0,56192,0.0015289166666666667,10.0,0,10.007391066666667,task3_economics/retry_runs/same_context_run1,0.005862149999999999
+bench01_to_str_none,True,max_steps,10,17.213,10,0,20736,0.0007172083333333333,10.0,0,10.003361258333333,task3_economics/retry_runs/same_context_run2,0.0026440500000000002
+bench02_validation_index,True,submitted,10,19.386,10,0,22144,0.00080775,10.0,0,10.00390195,task3_economics/retry_runs/same_context_run2,0.0030941999999999996
